@@ -1,0 +1,74 @@
+<view class="page">
+  <view wx:if="{{post}}" class="detail-wrap">
+    <!-- 发帖人信息 -->
+    <view class="author-info">
+      <image wx:if="{{post.authorAvatar}}" class="author-avatar" src="{{post.authorAvatar}}" mode="aspectFill"/>
+      <view wx:else class="author-avatar author-avatar-default">{{post.authorName[0]}}</view>
+      <text class="author-name">{{post.authorName}}</text>
+      <text class="post-time">{{post.createdAt}}</text>
+    </view>
+
+    <!-- 帖子标题 -->
+    <view class="card">
+      <view class="post-title-row">
+        <text class="post-title">{{post.title}}</text>
+        <view wx:if="{{isMine}}" class="del-btn" bindtap="deletePost">删除</view>
+      </view>
+      <view class="post-meta">
+        <view class="tag {{post.type===2?'tag-warning':'tag-info'}}">{{post.type===2?'视频帖':'普通帖'}}</view>
+        <text class="meta-views">👁 {{post.viewCount}}</text>
+      </view>
+    </view>
+
+    <!-- 视频 -->
+    <video wx:if="{{post.videoUrl}}" src="{{post.videoUrl}}" class="detail-video" controls object-fit="contain" />
+
+    <!-- 图片 -->
+    <view wx:if="{{post.images}}" class="detail-imgs">
+      <image wx:for="{{post.images}}" wx:key="*this"
+             class="detail-img" src="{{item}}" mode="aspectFill"
+             bindtap="previewImg" data-url="{{item}}" />
+    </view>
+
+    <!-- 正文 -->
+    <view class="card" wx:if="{{post.content}}">
+      <text class="post-content" selectable>{{post.content}}</text>
+    </view>
+
+    <!-- 操作 -->
+    <view class="actions-row">
+      <view class="action-btn" bindtap="likePost">
+        <image class="like-icon" src="{{isLiked?'/assets/icons/like_on.png':'/assets/icons/like.png'}}" mode="aspectFit"/>
+        <text class="like-count">{{post.likeCount||0}}</text>
+      </view>
+      <view class="action-btn" bindtap="collectPost">
+        <image class="fav-icon-small" src="{{isFav?'/assets/icons/favourite_on.png':'/assets/icons/favourite.png'}}" mode="aspectFit"/>
+      </view>
+    </view>
+
+    <!-- 评论区 -->
+    <view class="section-title">评论 ({{comments.length}})</view>
+    <view class="comments">
+      <view wx:for="{{comments}}" wx:key="id" class="comment-item">
+        <image wx:if="{{item.avatar}}" class="comment-avatar" src="{{item.avatar}}" mode="aspectFill"/>
+        <view wx:else class="comment-avatar comment-avatar-default">{{item.nickname[0]}}</view>
+        <view class="comment-body">
+          <text class="comment-user">{{item.nickname}}</text>
+          <text class="comment-content">{{item.content}}</text>
+          <text class="comment-time">{{item.createdAt}}</text>
+        </view>
+      </view>
+      <view wx:if="{{!comments.length}}" class="empty" style="padding:40rpx 0">
+        <text>暂无评论，快来抢沙发</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 评论输入 -->
+  <view class="comment-bar">
+    <input class="comment-input" placeholder="写评论..." placeholder-class="ph"
+           value="{{commentText}}" bindinput="onComment"
+           confirm-type="send" bindconfirm="submitComment" />
+    <view class="send-btn {{commentText?'active':''}}" bindtap="submitComment">发送</view>
+  </view>
+</view>

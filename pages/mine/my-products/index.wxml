@@ -1,0 +1,37 @@
+<view class="page">
+  <view class="header">
+    <text class="header-title">我发布的商品</text>
+    <view class="publish-btn" bindtap="goPublish">+ 发布商品</view>
+  </view>
+
+  <view wx:if="{{products && products.length > 0}}" class="product-list">
+    <view wx:for="{{products}}" wx:key="id" class="product-item">
+      <image class="product-img" src="{{item.firstImage}}" mode="aspectFill" bindtap="goDetail" data-id="{{item.id}}"/>
+      <view class="product-info">
+        <text class="product-title" bindtap="goDetail" data-id="{{item.id}}">{{item.title}}</text>
+        <text class="product-price">¥{{item.price}}</text>
+        <view class="product-meta">
+          <text class="product-stock">库存 {{item.stock}}</text>
+          <view class="tag {{item.status===1?'tag-success':item.status===2?'tag-warning':'tag-info'}}">
+            {{item.status===0?'下架':item.status===1?'在售':item.status===2?'待审':'已拒'}}
+          </view>
+        </view>
+      </view>
+      <view class="product-actions">
+        <view wx:if="{{item.status===1}}" class="action-btn shelf-btn" bindtap="toggleShelf" data-id="{{item.id}}" data-status="0">下架</view>
+        <view wx:elif="{{item.status===0}}" class="action-btn shelf-btn" bindtap="toggleShelf" data-id="{{item.id}}" data-status="1">上架</view>
+        <view class="action-btn delete-btn" bindtap="deleteProduct" data-id="{{item.id}}">删除</view>
+      </view>
+    </view>
+  </view>
+
+  <view wx:elif="{{!loading}}" class="empty">
+    <text class="empty-icon">📦</text>
+    <text class="empty-text">暂无发布的商品</text>
+    <view class="empty-btn" bindtap="goPublish">去发布</view>
+  </view>
+
+  <view wx:if="{{loading}}" class="loading">
+    <text>加载中...</text>
+  </view>
+</view>

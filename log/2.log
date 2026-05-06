@@ -1,0 +1,22 @@
+[openChat] 点击会话: {type: "private", uid: 2, gid: undefined, name: "张三", avatar: undefined}
+index.js? [sm]:331 [openChat] 是否存在会话: true 是否是我的消息: false
+[自动热重载] 已开启代码文件保存后自动热重载
+index.js? [sm]:23 [聊天详情] onLoad被调用
+index.js? [sm]:24 [聊天详情] 当前WebSocket状态: connected
+request.js:37 [Request] GET /friend/check {body: null, params: {…}, data: {…}, isAuthEndpoint: false, fullUrl: "http://192.168.4.14:25479/friend/check?friendId=2"}
+index.js? [sm]:89 [聊天详情] onShow被调用
+index.js? [sm]:90 [聊天详情] 当前对话信息: {chatType: "private", uid: null, gid: null, name: ""}
+index.js? [sm]:99 [聊天详情] onShow - WebSocket状态: connected
+index.js? [sm]:103 [聊天详情] WebSocket已连接，重新订阅
+index.js? [sm]:261 [subscribeWS] ========== 开始订阅 ==========
+index.js? [sm]:262 [subscribeWS] 目标destination: /user/queue/private
+index.js? [sm]:263 [subscribeWS] chatType: private uid: null gid: null
+index.js? [sm]:305 [subscribeWS] WebSocket状态: connected
+ws.js:336 [WebSocket] ========== subscribe() 被调用 ==========
+ws.js:337 [WebSocket] 订阅destination: /user/queue/private
+ws.js:338 [WebSocket] 当前所有订阅: ["/user/queue/private"]
+ws.js:348 [WebSocket] 订阅ID: sub-1778063262657-sh7zt2u2i
+ws.js:349 [WebSocket] STOMP帧: SUBSCRIBE
+id:sub-1778063262657-sh7zt2u2i
+destination:/user/queue/private
+

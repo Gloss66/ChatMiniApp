@@ -1,0 +1,58 @@
+{
+  "pages": [
+    "pages/auth/login",
+    "pages/auth/register",
+    "pages/chat/index",
+    "pages/chat/detail/index",
+    "pages/contacts/index",
+    "pages/contacts/search/index",
+    "pages/contacts/create-group/index",
+    "pages/shop/index",
+    "pages/shop/detail/index",
+    "pages/shop/cart/index",
+    "pages/shop/order/index",
+    "pages/shop/publish/index",
+    "pages/forum/index",
+    "pages/forum/detail/index",
+    "pages/forum/publish/index",
+    "pages/mine/index",
+    "pages/mine/profile/index",
+    "pages/mine/favorites/index",
+    "pages/mine/my-products/index"
+  ],
+  "tabBar": {
+    "custom": true,
+    "color": "#8b90a0",
+    "selectedColor": "#07c160",
+    "backgroundColor": "#ffffff",
+    "borderStyle": "black",
+    "list": [
+      {
+        "pagePath": "pages/chat/index",
+        "text": "信息"
+      },
+      {
+        "pagePath": "pages/shop/index",
+        "text": "购物"
+      },
+      {
+        "pagePath": "pages/forum/index",
+        "text": "发现"
+      },
+      {
+        "pagePath": "pages/mine/index",
+        "text": "我"
+      }
+    ]
+  },
+  "window": {
+    "backgroundTextStyle": "light",
+    "navigationBarBackgroundColor": "#ffffff",
+    "navigationBarTitleText": "Chat",
+    "navigationBarTextStyle": "black",
+    "backgroundColor": "#f5f5f5"
+  },
+  "usingComponents": {},
+  "sitemapLocation": "sitemap.json",
+  "lazyCodeLoading": "requiredComponents"
+}

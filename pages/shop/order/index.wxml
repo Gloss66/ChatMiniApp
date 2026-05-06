@@ -1,0 +1,69 @@
+<view class="page" wx:if="{{!isCheckout}}">
+  <view class="tabs">
+    <view class="tab {{role==='buyer'?'active':''}}" bindtap="setRole" data-r="buyer">我买到的</view>
+    <view class="tab {{role==='seller'?'active':''}}" bindtap="setRole" data-r="seller">我卖出的</view>
+  </view>
+  <view wx:if="{{orders.length}}" class="order-list">
+    <view wx:for="{{orders}}" wx:key="id" class="order-card">
+      <view class="order-head">
+        <text class="order-no">订单 {{item.orderNo}}</text>
+        <view class="tag {{item.status===3?'tag-success':item.status===4?'tag-info':'tag-warning'}}">
+          {{item.status===0?'待付款':item.status===1?'等待卖家发货':item.status===2?'已发货':item.status===3?'已完成':'已取消'}}
+        </view>
+      </view>
+      <view class="order-body">
+        <text class="order-product">商品ID: {{item.productId}}</text>
+        <text class="order-price">¥{{item.totalPrice}}</text>
+      </view>
+      <view class="order-actions">
+        <view wx:if="{{item.status===0}}" class="o-btn primary" bindtap="pay" data-id="{{item.id}}">立即付款</view>
+        <view wx:if="{{item.status===0}}" class="o-btn ghost" bindtap="cancel" data-id="{{item.id}}">取消</view>
+        <view wx:if="{{item.status===2&&role==='buyer'}}" class="o-btn primary" bindtap="confirm" data-id="{{item.id}}">确认收货</view>
+        <view wx:if="{{item.status===1&&role==='seller'}}" class="o-btn primary" bindtap="ship" data-id="{{item.id}}">发货</view>
+        <view wx:if="{{item.status===3}}" class="o-btn danger" bindtap="deleteOrder" data-id="{{item.id}}">删除订单</view>
+      </view>
+    </view>
+  </view>
+  <view wx:else class="empty"><text class="empty-icon">📦</text><text>暂无订单</text></view>
+</view>
+
+<!-- 确认订单页面 -->
+<view class="page checkout-page" wx:else>
+  <view class="checkout-card" wx:if="{{product}}">
+    <view class="product-info">
+      <view class="p-name">{{product.title}}</view>
+      <view class="p-meta">
+        <text class="p-price">¥{{product.price}}</text>
+        <text class="p-qty">x{{quantity}}</text>
+      </view>
+    </view>
+
+    <view class="order-total">
+      <text class="total-label">总计：</text>
+      <text class="total-amount">¥{{total}}</text>
+    </view>
+
+    <view class="address-section">
+      <view class="section-title">收货地址</view>
+      <textarea
+        class="address-input"
+        placeholder="请输入详细的收货地址"
+        value="{{address}}"
+        bindinput="onAddr"
+        maxlength="200"
+      />
+    </view>
+
+    <view class="submit-section">
+      <button
+        class="submit-btn {{loading?'disabled':''}}"
+        bindtap="submitOrder"
+        disabled="{{loading}}"
+      >
+        {{loading?'提交中...':'提交订单'}}
+      </button>
+    </view>
+  </view>
+
+  <view wx:else class="loading">加载中...</view>
+</view>

@@ -1,0 +1,66 @@
+.tab-bar {
+  position: fixed;
+  bottom: 0; left: 0; right: 0;
+  display: flex;
+  background: rgba(255,255,255,0.94);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border-top: 1rpx solid #e5e5e5;
+  z-index: 999;
+  padding-top: 10rpx;
+}
+
+.tab-item {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 8rpx 0 6rpx;
+  gap: 4rpx;
+}
+
+.icon-wrap { position: relative; display: flex; justify-content: center; align-items: center; }
+.icon-img-wrap { position: relative; width: 50rpx; height: 50rpx; }
+.tab-icon { width: 50rpx; height: 50rpx; display: block; }
+
+/* 角标 */
+.badge {
+  position: absolute;
+  top: -10rpx; right: -14rpx;
+  background: #fa5151;
+  color: #fff;
+  font-size: 18rpx;
+  min-width: 32rpx;
+  height: 32rpx;
+  border-radius: 16rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 6rpx;
+  border: 2rpx solid #fff;
+  font-weight: 500;
+  line-height: 1;
+}
+.badge-text { min-width: 42rpx; font-size: 16rpx; }
+.dot {
+  position: absolute;
+  top: -4rpx; right: -4rpx;
+  width: 14rpx; height: 14rpx;
+  background: #fa5151;
+  border-radius: 50%;
+  border: 2rpx solid #fff;
+}
+
+/* 文字平滑过渡 */
+.tab-text {
+  font-size: 20rpx;
+  color: #8b90a0;
+  line-height: 1;
+  font-weight: 400;
+  transition: color 0.2s ease;
+}
+.tab-item.active .tab-text {
+  color: #07c160;
+  font-weight: 500;
+}

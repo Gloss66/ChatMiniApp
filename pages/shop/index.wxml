@@ -1,0 +1,41 @@
+<view class="page">
+  <view class="shop-topbar">
+    <view class="search-wrap" bindtap="focusSearch">
+      <text class="si">🔍</text>
+      <input class="s-input" placeholder="搜索商品" placeholder-class="ph"
+             value="{{keyword}}" bindinput="onKw" confirm-type="search" bindconfirm="doSearch"
+             focus="{{searchFocus}}" />
+    </view>
+    <view class="cart-btn" bindtap="goCart">
+      🛒<text wx:if="{{cartCount>0}}" class="cart-badge">{{cartCount}}</text>
+    </view>
+    <navigator url="/pages/shop/publish/index" class="publish-btn">+ 发布</navigator>
+  </view>
+
+  <scroll-view class="cate-scroll" scroll-x>
+    <view class="cate-list">
+      <view wx:for="{{categories}}" wx:key="*this"
+            class="cate-tag {{category===item?'active':''}}"
+            bindtap="setCategory" data-val="{{item}}">{{item}}</view>
+    </view>
+  </scroll-view>
+
+  <view wx:if="{{products.length}}" class="product-grid">
+    <view wx:for="{{products}}" wx:key="id" class="product-card"
+          bindtap="goDetail" data-id="{{item.id}}">
+      <image class="product-img"
+             src="{{item.firstImage}}"
+             mode="aspectFill"/>
+      <view class="product-info">
+        <text class="product-title">{{item.title}}</text>
+        <view class="product-bottom">
+          <text class="product-price">¥{{item.price}}</text>
+          <text class="product-stock">库存 {{item.stock}}</text>
+        </view>
+      </view>
+    </view>
+  </view>
+  <view wx:elif="{{!loading}}" class="empty">
+    <text class="empty-icon">🛍</text><text>暂无商品</text>
+  </view>
+</view>

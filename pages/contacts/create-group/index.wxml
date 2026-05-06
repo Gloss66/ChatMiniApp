@@ -1,0 +1,69 @@
+<wxs module="u" src="../../../utils/url.wxs" />
+<view class="page">
+  <!-- 群名输入 -->
+  <view class="form-section">
+    <view class="form-item">
+      <text class="form-label">群名称</text>
+      <input
+        class="form-input"
+        placeholder="请输入群名称（必填）"
+        maxlength="20"
+        value="{{groupName}}"
+        bindinput="onGroupNameInput"
+      />
+    </view>
+  </view>
+
+  <!-- 成员选择 -->
+  <view class="member-section">
+    <view class="section-header">
+      <text class="section-title">选择群成员</text>
+      <text class="section-count">{{selectedFriends.length}}人已选</text>
+    </view>
+
+    <view class="search-box">
+      <input
+        class="search-input"
+        placeholder="搜索好友"
+        value="{{searchKeyword}}"
+        bindinput="onSearchInput"
+      />
+    </view>
+
+    <scroll-view class="friend-list" scroll-y>
+      <view wx:if="{{filteredFriends.length}}" class="friend-items">
+        <view
+          wx:for="{{filteredFriends}}"
+          wx:key="id"
+          class="friend-item {{item.selected ? 'selected' : ''}}"
+          bindtap="toggleFriend"
+          data-id="{{item.id}}"
+        >
+          <image class="friend-avatar" src="{{u.full(item.avatar)}}" mode="aspectFill"/>
+          <view class="friend-info">
+            <text class="friend-name">{{item.remark || item.nickname}}</text>
+          </view>
+          <view class="friend-check">
+            <text wx:if="{{item.selected}}" class="check-icon">✓</text>
+          </view>
+        </view>
+      </view>
+
+      <view wx:else class="empty-state">
+        <text class="empty-text">没有找到匹配的好友</text>
+      </view>
+    </scroll-view>
+  </view>
+
+  <!-- 底部按钮 -->
+  <view class="footer-buttons">
+    <button class="btn-cancel" bindtap="cancel">取消</button>
+    <button
+      class="btn-create {{selectedFriends.length > 0 && groupName ? 'active' : ''}}"
+      bindtap="createGroup"
+      disabled="{{selectedFriends.length === 0 || !groupName}}"
+    >
+      创建群聊 ({{selectedFriends.length}})
+    </button>
+  </view>
+</view>

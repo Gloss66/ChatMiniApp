@@ -1,0 +1,75 @@
+<view class="page">
+  <view class="fav-tabs">
+    <view class="f-tab {{type===0?'active':''}}" bindtap="setType" data-t="0">全部</view>
+    <view class="f-tab {{type===1?'active':''}}" bindtap="setType" data-t="1">消息</view>
+    <view class="f-tab {{type===2?'active':''}}" bindtap="setType" data-t="2">商品</view>
+    <view class="f-tab {{type===3?'active':''}}" bindtap="setType" data-t="3">帖子</view>
+  </view>
+
+  <view wx:if="{{list.length}}" class="fav-list">
+    <view wx:for="{{list}}" wx:key="id" class="fav-item" bindtap="goToDetail" data-type="{{type===0?item.favType:type}}" data-item="{{item}}">
+      <view class="fav-body">
+        <!-- 消息类型：显示聊天类型图标 -->
+        <block wx:if="{{type===0?item.favType===1:type===1}}">
+          <view class="fav-chat-icon">
+            <text>{{item.chatType===1?'💬':'👥'}}</text>
+          </view>
+          <view class="fav-info">
+            <text class="fav-target">{{item.chatType===1 ? (item.otherUserName || item.otherUserNickname || '私聊') : (groupCache[item.groupId] && groupCache[item.groupId].name ? groupCache[item.groupId].name : (item.groupName || (item.groupId ? '群聊 #' + item.groupId : '群聊')))}}</text>
+            <text class="fav-content">{{item.contentPreview || '历史收藏（无详情）'}}</text>
+            <view class="msg-meta">
+              <view class="msg-type-badge">
+                <text wx:if="{{item.messageType===1}}">文字</text>
+                <text wx:elif="{{item.messageType===2}}">图片</text>
+                <text wx:elif="{{item.messageType===3}}">视频</text>
+                <text wx:else>消息</text>
+              </view>
+              <text class="fav-time">{{item.createdAt}}</text>
+            </view>
+          </view>
+        </block>
+
+        <!-- 商品类型 -->
+        <block wx:if="{{(type===0 && item.favType===2) || (type===2)}}">
+          <image wx:if="{{productCache[item.targetId].images}}" 
+                 class="fav-product-avatar" 
+                 src="{{productCache[item.targetId].images}}" 
+                 mode="aspectFill"/>
+          <view wx:else class="fav-product-avatar fav-product-avatar-default">
+            🛍
+          </view>
+          <view class="fav-info">
+            <text class="fav-target">{{productCache[item.targetId] && productCache[item.targetId].title ? productCache[item.targetId].title : ('商品 #' + item.targetId)}}</text>
+            <text class="fav-note" wx:if="{{item.note}}">备注：{{item.note}}</text>
+            <view class="msg-meta">
+              <view class="msg-type-badge">商品</view>
+              <text class="fav-time">{{item.createdAt}}</text>
+            </view>
+          </view>
+        </block>
+
+        <!-- 帖子类型 -->
+        <block wx:if="{{type===0?item.favType===3:type===3}}">
+          <image wx:if="{{postCache[item.targetId] && postCache[item.targetId].authorAvatar}}" 
+                 class="fav-post-avatar" 
+                 src="{{postCache[item.targetId].authorAvatar}}" 
+                 mode="aspectFill"/>
+          <view wx:else class="fav-post-avatar fav-post-avatar-default">
+            {{postCache[item.targetId] && postCache[item.targetId].authorName ? postCache[item.targetId].authorName[0] : '?'}}
+          </view>
+          <view class="fav-info">
+            <text class="fav-target">{{postCache[item.targetId] && postCache[item.targetId].title ? postCache[item.targetId].title : ('帖子 #' + item.targetId)}}</text>
+            <text class="fav-author" wx:if="{{postCache[item.targetId] && postCache[item.targetId].authorName}}">作者：{{postCache[item.targetId].authorName}}</text>
+            <text class="fav-note" wx:if="{{item.note}}">备注：{{item.note}}</text>
+            <view class="msg-meta">
+              <view class="msg-type-badge">帖子</view>
+              <text class="fav-time">{{item.createdAt}}</text>
+            </view>
+          </view>
+        </block>
+      </view>
+      <view class="fav-del" catchtap="removeFav" data-id="{{item.id}}">删除</view>
+    </view>
+  </view>
+  <view wx:else class="empty"><text class="empty-icon">⭐</text><text>暂无收藏</text></view>
+</view>

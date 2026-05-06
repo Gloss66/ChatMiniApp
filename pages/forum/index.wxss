@@ -1,0 +1,55 @@
+.forum-topbar {
+  display:flex; align-items:center; padding:16rpx 24rpx;
+  background:var(--c-bg2); border-bottom:1rpx solid var(--c-border);
+}
+.f-tabs { display:flex; flex:1; }
+.f-tab  { padding:12rpx 20rpx; font-size:28rpx; color:var(--c-text2); border-bottom:4rpx solid transparent; }
+.f-tab.active { color:var(--c-accent); border-bottom-color:var(--c-accent); font-weight:500; }
+.publish-btn {
+  background:var(--c-accent); color:#fff;
+  border-radius:var(--radius-sm); font-size:26rpx; padding:12rpx 24rpx;
+}
+.post-list { padding:0; }
+.post-card {
+  background:var(--c-bg2); margin-bottom:20rpx;
+  overflow:hidden;
+  border-top:1rpx solid var(--c-border);
+  border-bottom:1rpx solid var(--c-border);
+}
+.post-card:active { background:#f7f7f7; }
+
+/* 发帖人信息 */
+.post-author {
+  display:flex; align-items:center; gap:16rpx;
+  padding:20rpx 28rpx; border-bottom:1rpx solid var(--c-border);
+}
+.author-avatar {
+  width:64rpx; height:64rpx; border-radius:50%;
+  background:var(--c-bg3); flex-shrink:0;
+}
+.author-avatar-default {
+  display:flex; align-items:center; justify-content:center;
+  font-size:28rpx; color:var(--c-text3);
+}
+.author-name {
+  flex:1; font-size:28rpx; color:var(--c-text); font-weight:500;
+}
+
+.video-thumb-wrap { position:relative; }
+.video-thumb { width:100%; height:360rpx; }
+.video-badge {
+  position:absolute; top:16rpx; left:16rpx;
+  background:rgba(0,0,0,0.5); color:#fff;
+  border-radius:20rpx; font-size:22rpx; padding:6rpx 16rpx;
+}
+.post-imgs { display:flex; gap:4rpx; }
+.post-img  { flex:1; height:240rpx; }
+.post-body { padding:20rpx 28rpx; }
+.post-title {
+  font-size:30rpx; font-weight:500; color:var(--c-text); margin-bottom:12rpx;
+  display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden;
+}
+.post-meta { display:flex; align-items:center; gap:20rpx; }
+.meta-item { font-size:24rpx; color:var(--c-text3); }
+.meta-time { font-size:22rpx; color:var(--c-text3); margin-left:auto; }
+.load-more { text-align:center; padding:28rpx; color:var(--c-link); font-size:28rpx; }

@@ -1,0 +1,16 @@
+<view class="tab-bar" style="padding-bottom:{{safeBottom}}px">
+  <view wx:for="{{list}}" wx:key="index"
+        class="tab-item {{selected===index?'active':''}}"
+        bindtap="switchTab" data-index="{{index}}" data-path="{{item.pagePath}}">
+    <view class="icon-wrap">
+      <view class="icon-img-wrap">
+        <image class="tab-icon" src="{{selected===index?item.iconPathSelected:item.iconPath}}" mode="aspectFit"/>
+        <view wx:if="{{index===0&&item.badge>0}}" class="badge {{item.badge>99?'badge-text':''}}">
+          {{item.badge>99?'99+':item.badge}}
+        </view>
+        <view wx:elif="{{item.dot}}" class="dot"></view>
+      </view>
+    </view>
+    <text class="tab-text">{{item.text}}</text>
+  </view>
+</view>

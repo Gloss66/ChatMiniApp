@@ -1,0 +1,42 @@
+<wxs module="u" src="../../utils/url.wxs" />
+<view class="page">
+  <!-- 用户信息卡 -->
+  <view class="user-card">
+    <image class="u-avatar" src="{{u.full(userInfo.avatar)}}" mode="aspectFill"
+           bindtap="goProfile"/>
+    <view class="u-info">
+      <text class="u-name">{{userInfo.nickname||'未设置昵称'}}</text>
+      <text class="u-account">账号：{{userInfo.username}}</text>
+    </view>
+    <text class="u-edit" bindtap="goProfile">编辑 ›</text>
+  </view>
+
+  <!-- 订单快捷入口 -->
+  <view class="card">
+    <text class="card-title">我的订单</text>
+    <view class="order-tabs">
+      <view class="order-tab" bindtap="goOrders" data-role="buyer">
+        <text class="ot-icon">🛍</text><text class="ot-label">我买到的</text>
+      </view>
+      <view class="order-tab" bindtap="goOrders" data-role="seller">
+        <text class="ot-icon">📦</text><text class="ot-label">我卖出的</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 功能菜单 -->
+  <view class="menu-list">
+    <view class="menu-item" bindtap="goFavorites">
+      <text class="mi-icon">⭐</text><text class="mi-label">我的收藏夹</text><text class="mi-arrow">›</text>
+    </view>
+    <view class="menu-item" bindtap="goMyProducts">
+      <text class="mi-icon">📦</text><text class="mi-label">我发布的商品</text><text class="mi-arrow">›</text>
+    </view>
+    <view class="menu-item" bindtap="goProfile">
+      <text class="mi-icon">👤</text><text class="mi-label">个人资料</text><text class="mi-arrow">›</text>
+    </view>
+    <view class="menu-item danger" bindtap="logout">
+      <text class="mi-icon">🚪</text><text class="mi-label">退出登录</text>
+    </view>
+  </view>
+</view>

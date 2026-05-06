@@ -1,0 +1,121 @@
+index.js? [sm]:351 [buildMsg] 当前groupMembers: {}
+index.js? [sm]:360 [buildMsg] 自己的消息, avatar: /file/uploads/avatars/202605/eb491f31385f49d183824cc61eea84a5.jpg
+index.js? [sm]:409 [buildMsg] 最终结果 - avatar: /file/uploads/avatars/202605/eb491f31385f49d183824cc61eea84a5.jpg name: 我
+index.js? [sm]:349 [buildMsg] 开始构建消息, 原始数据: {"id":13,"senderId":2,"receiverId":4,"groupId":null,"type":1,"content":"。。。","fileUrl":null,"isRead":1,"syncStatus":1,"createdAt":"2026-05-06 05:30:38"}
+index.js? [sm]:350 [buildMsg] isMine: true
+index.js? [sm]:351 [buildMsg] 当前groupMembers: {}
+index.js? [sm]:360 [buildMsg] 自己的消息, avatar: /file/uploads/avatars/202605/eb491f31385f49d183824cc61eea84a5.jpg
+index.js? [sm]:409 [buildMsg] 最终结果 - avatar: /file/uploads/avatars/202605/eb491f31385f49d183824cc61eea84a5.jpg name: 我
+index.js? [sm]:349 [buildMsg] 开始构建消息, 原始数据: {"id":14,"senderId":4,"receiverId":2,"groupId":null,"type":1,"content":"ok","fileUrl":null,"isRead":1,"syncStatus":1,"createdAt":"2026-05-06 05:30:59"}
+index.js? [sm]:350 [buildMsg] isMine: false
+index.js? [sm]:351 [buildMsg] 当前groupMembers: {}
+index.js? [sm]:363 [buildMsg] 他人的消息, senderId: 4
+index.js? [sm]:398 [buildMsg] 使用联系人头像: /file/uploads/avatars/202605/8f95027a0d7244dba19f5e6d2c6cc86c.jpg
+index.js? [sm]:405 [buildMsg] 使用默认昵称: 用户4
+index.js? [sm]:409 [buildMsg] 最终结果 - avatar: /file/uploads/avatars/202605/8f95027a0d7244dba19f5e6d2c6cc86c.jpg name: 用户4
+index.js? [sm]:349 [buildMsg] 开始构建消息, 原始数据: {"id":15,"senderId":2,"receiverId":4,"groupId":null,"type":1,"content":"ok","fileUrl":null,"isRead":1,"syncStatus":1,"createdAt":"2026-05-06 05:31:12"}
+index.js? [sm]:350 [buildMsg] isMine: true
+index.js? [sm]:351 [buildMsg] 当前groupMembers: {}
+index.js? [sm]:360 [buildMsg] 自己的消息, avatar: /file/uploads/avatars/202605/eb491f31385f49d183824cc61eea84a5.jpg
+index.js? [sm]:409 [buildMsg] 最终结果 - avatar: /file/uploads/avatars/202605/eb491f31385f49d183824cc61eea84a5.jpg name: 我
+index.js? [sm]:349 [buildMsg] 开始构建消息, 原始数据: {"id":16,"senderId":2,"receiverId":4,"groupId":null,"type":1,"content":"123","fileUrl":null,"isRead":1,"syncStatus":1,"createdAt":"2026-05-06 05:31:46"}
+index.js? [sm]:350 [buildMsg] isMine: true
+index.js? [sm]:351 [buildMsg] 当前groupMembers: {}
+index.js? [sm]:360 [buildMsg] 自己的消息, avatar: /file/uploads/avatars/202605/eb491f31385f49d183824cc61eea84a5.jpg
+index.js? [sm]:409 [buildMsg] 最终结果 - avatar: /file/uploads/avatars/202605/eb491f31385f49d183824cc61eea84a5.jpg name: 我
+index.js? [sm]:349 [buildMsg] 开始构建消息, 原始数据: {"id":17,"senderId":2,"receiverId":4,"groupId":null,"type":3,"content":null,"fileUrl":"/file/uploads/videos/202605/9a133de5a136476a990c212e3014d19f.mp4","isRead":1,"syncStatus":1,"createdAt":"2026-05-06 05:33:38"}
+index.js? [sm]:350 [buildMsg] isMine: true
+index.js? [sm]:351 [buildMsg] 当前groupMembers: {}
+index.js? [sm]:360 [buildMsg] 自己的消息, avatar: /file/uploads/avatars/202605/eb491f31385f49d183824cc61eea84a5.jpg
+index.js? [sm]:409 [buildMsg] 最终结果 - avatar: /file/uploads/avatars/202605/eb491f31385f49d183824cc61eea84a5.jpg name: 我
+index.js? [sm]:349 [buildMsg] 开始构建消息, 原始数据: {"id":18,"senderId":2,"receiverId":4,"groupId":null,"type":1,"content":"666","fileUrl":null,"isRead":1,"syncStatus":1,"createdAt":"2026-05-06 05:40:33"}
+index.js? [sm]:350 [buildMsg] isMine: true
+index.js? [sm]:351 [buildMsg] 当前groupMembers: {}
+index.js? [sm]:360 [buildMsg] 自己的消息, avatar: /file/uploads/avatars/202605/eb491f31385f49d183824cc61eea84a5.jpg
+index.js? [sm]:409 [buildMsg] 最终结果 - avatar: /file/uploads/avatars/202605/eb491f31385f49d183824cc61eea84a5.jpg name: 我
+index.js? [sm]:349 [buildMsg] 开始构建消息, 原始数据: {"id":19,"senderId":2,"receiverId":4,"groupId":null,"type":2,"content":null,"fileUrl":"/file/uploads/images/202605/b0ba3b0a56fe42f58cac307ce2d0d544.jpg","isRead":1,"syncStatus":1,"createdAt":"2026-05-06 05:40:55"}
+index.js? [sm]:350 [buildMsg] isMine: true
+index.js? [sm]:351 [buildMsg] 当前groupMembers: {}
+index.js? [sm]:360 [buildMsg] 自己的消息, avatar: /file/uploads/avatars/202605/eb491f31385f49d183824cc61eea84a5.jpg
+index.js? [sm]:409 [buildMsg] 最终结果 - avatar: /file/uploads/avatars/202605/eb491f31385f49d183824cc61eea84a5.jpg name: 我
+index.js? [sm]:349 [buildMsg] 开始构建消息, 原始数据: {"id":20,"senderId":4,"receiverId":2,"groupId":null,"type":1,"content":"可以的","fileUrl":null,"isRead":1,"syncStatus":1,"createdAt":"2026-05-06 05:49:20"}
+index.js? [sm]:350 [buildMsg] isMine: false
+index.js? [sm]:351 [buildMsg] 当前groupMembers: {}
+index.js? [sm]:363 [buildMsg] 他人的消息, senderId: 4
+index.js? [sm]:398 [buildMsg] 使用联系人头像: /file/uploads/avatars/202605/8f95027a0d7244dba19f5e6d2c6cc86c.jpg
+index.js? [sm]:405 [buildMsg] 使用默认昵称: 用户4
+index.js? [sm]:409 [buildMsg] 最终结果 - avatar: /file/uploads/avatars/202605/8f95027a0d7244dba19f5e6d2c6cc86c.jpg name: 用户4
+index.js? [sm]:349 [buildMsg] 开始构建消息, 原始数据: {"id":21,"senderId":4,"receiverId":2,"groupId":null,"type":1,"content":"ok","fileUrl":null,"isRead":1,"syncStatus":1,"createdAt":"2026-05-06 05:49:41"}
+index.js? [sm]:350 [buildMsg] isMine: false
+index.js? [sm]:351 [buildMsg] 当前groupMembers: {}
+index.js? [sm]:363 [buildMsg] 他人的消息, senderId: 4
+index.js? [sm]:398 [buildMsg] 使用联系人头像: /file/uploads/avatars/202605/8f95027a0d7244dba19f5e6d2c6cc86c.jpg
+index.js? [sm]:405 [buildMsg] 使用默认昵称: 用户4
+index.js? [sm]:409 [buildMsg] 最终结果 - avatar: /file/uploads/avatars/202605/8f95027a0d7244dba19f5e6d2c6cc86c.jpg name: 用户4
+index.js? [sm]:349 [buildMsg] 开始构建消息, 原始数据: {"id":22,"senderId":4,"receiverId":2,"groupId":null,"type":1,"content":"1","fileUrl":null,"isRead":1,"syncStatus":1,"createdAt":"2026-05-06 13:57:38"}
+index.js? [sm]:350 [buildMsg] isMine: false
+index.js? [sm]:351 [buildMsg] 当前groupMembers: {}
+index.js? [sm]:363 [buildMsg] 他人的消息, senderId: 4
+index.js? [sm]:398 [buildMsg] 使用联系人头像: /file/uploads/avatars/202605/8f95027a0d7244dba19f5e6d2c6cc86c.jpg
+index.js? [sm]:405 [buildMsg] 使用默认昵称: 用户4
+index.js? [sm]:409 [buildMsg] 最终结果 - avatar: /file/uploads/avatars/202605/8f95027a0d7244dba19f5e6d2c6cc86c.jpg name: 用户4
+index.js? [sm]:349 [buildMsg] 开始构建消息, 原始数据: {"id":23,"senderId":4,"receiverId":2,"groupId":null,"type":1,"content":"2","fileUrl":null,"isRead":1,"syncStatus":1,"createdAt":"2026-05-06 13:58:28"}
+index.js? [sm]:350 [buildMsg] isMine: false
+index.js? [sm]:351 [buildMsg] 当前groupMembers: {}
+index.js? [sm]:363 [buildMsg] 他人的消息, senderId: 4
+index.js? [sm]:398 [buildMsg] 使用联系人头像: /file/uploads/avatars/202605/8f95027a0d7244dba19f5e6d2c6cc86c.jpg
+index.js? [sm]:405 [buildMsg] 使用默认昵称: 用户4
+index.js? [sm]:409 [buildMsg] 最终结果 - avatar: /file/uploads/avatars/202605/8f95027a0d7244dba19f5e6d2c6cc86c.jpg name: 用户4
+index.js? [sm]:349 [buildMsg] 开始构建消息, 原始数据: {"id":24,"senderId":2,"receiverId":4,"groupId":null,"type":1,"content":"3","fileUrl":null,"isRead":1,"syncStatus":1,"createdAt":"2026-05-06 14:14:38"}
+index.js? [sm]:350 [buildMsg] isMine: true
+index.js? [sm]:351 [buildMsg] 当前groupMembers: {}
+index.js? [sm]:360 [buildMsg] 自己的消息, avatar: /file/uploads/avatars/202605/eb491f31385f49d183824cc61eea84a5.jpg
+index.js? [sm]:409 [buildMsg] 最终结果 - avatar: /file/uploads/avatars/202605/eb491f31385f49d183824cc61eea84a5.jpg name: 我
+index.js? [sm]:349 [buildMsg] 开始构建消息, 原始数据: {"id":25,"senderId":2,"receiverId":4,"groupId":null,"type":2,"content":null,"fileUrl":"/file/uploads/images/202605/035b35b12f34421e9d734961b256abdb.png","isRead":1,"syncStatus":1,"createdAt":"2026-05-06 14:15:07"}
+index.js? [sm]:350 [buildMsg] isMine: true
+index.js? [sm]:351 [buildMsg] 当前groupMembers: {}
+index.js? [sm]:360 [buildMsg] 自己的消息, avatar: /file/uploads/avatars/202605/eb491f31385f49d183824cc61eea84a5.jpg
+index.js? [sm]:409 [buildMsg] 最终结果 - avatar: /file/uploads/avatars/202605/eb491f31385f49d183824cc61eea84a5.jpg name: 我
+index.js? [sm]:349 [buildMsg] 开始构建消息, 原始数据: {"id":26,"senderId":2,"receiverId":4,"groupId":null,"type":1,"content":"4","fileUrl":null,"isRead":1,"syncStatus":1,"createdAt":"2026-05-06 15:57:44"}
+index.js? [sm]:350 [buildMsg] isMine: true
+index.js? [sm]:351 [buildMsg] 当前groupMembers: {}
+index.js? [sm]:360 [buildMsg] 自己的消息, avatar: /file/uploads/avatars/202605/eb491f31385f49d183824cc61eea84a5.jpg
+index.js? [sm]:409 [buildMsg] 最终结果 - avatar: /file/uploads/avatars/202605/eb491f31385f49d183824cc61eea84a5.jpg name: 我
+index.js? [sm]:349 [buildMsg] 开始构建消息, 原始数据: {"id":27,"senderId":2,"receiverId":4,"groupId":null,"type":1,"content":"5","fileUrl":null,"isRead":1,"syncStatus":1,"createdAt":"2026-05-06 16:06:37"}
+index.js? [sm]:350 [buildMsg] isMine: true
+index.js? [sm]:351 [buildMsg] 当前groupMembers: {}
+index.js? [sm]:360 [buildMsg] 自己的消息, avatar: /file/uploads/avatars/202605/eb491f31385f49d183824cc61eea84a5.jpg
+index.js? [sm]:409 [buildMsg] 最终结果 - avatar: /file/uploads/avatars/202605/eb491f31385f49d183824cc61eea84a5.jpg name: 我
+index.js? [sm]:349 [buildMsg] 开始构建消息, 原始数据: {"id":28,"senderId":2,"receiverId":4,"groupId":null,"type":1,"content":"6","fileUrl":null,"isRead":1,"syncStatus":1,"createdAt":"2026-05-06 16:21:38"}
+index.js? [sm]:350 [buildMsg] isMine: true
+index.js? [sm]:351 [buildMsg] 当前groupMembers: {}
+index.js? [sm]:360 [buildMsg] 自己的消息, avatar: /file/uploads/avatars/202605/eb491f31385f49d183824cc61eea84a5.jpg
+index.js? [sm]:409 [buildMsg] 最终结果 - avatar: /file/uploads/avatars/202605/eb491f31385f49d183824cc61eea84a5.jpg name: 我
+index.js? [sm]:349 [buildMsg] 开始构建消息, 原始数据: {"id":29,"senderId":2,"receiverId":4,"groupId":null,"type":1,"content":"7","fileUrl":null,"isRead":1,"syncStatus":1,"createdAt":"2026-05-06 17:00:50"}
+index.js? [sm]:350 [buildMsg] isMine: true
+index.js? [sm]:351 [buildMsg] 当前groupMembers: {}
+index.js? [sm]:360 [buildMsg] 自己的消息, avatar: /file/uploads/avatars/202605/eb491f31385f49d183824cc61eea84a5.jpg
+index.js? [sm]:409 [buildMsg] 最终结果 - avatar: /file/uploads/avatars/202605/eb491f31385f49d183824cc61eea84a5.jpg name: 我
+index.js? [sm]:349 [buildMsg] 开始构建消息, 原始数据: {"id":30,"senderId":2,"receiverId":4,"groupId":null,"type":1,"content":"8","fileUrl":null,"isRead":0,"syncStatus":1,"createdAt":"2026-05-06 17:11:25"}
+index.js? [sm]:350 [buildMsg] isMine: true
+index.js? [sm]:351 [buildMsg] 当前groupMembers: {}
+index.js? [sm]:360 [buildMsg] 自己的消息, avatar: /file/uploads/avatars/202605/eb491f31385f49d183824cc61eea84a5.jpg
+index.js? [sm]:409 [buildMsg] 最终结果 - avatar: /file/uploads/avatars/202605/eb491f31385f49d183824cc61eea84a5.jpg name: 我
+6[pages/chat/detail/index] [Component] <wx-image>: 图片链接 <URL> 不再支持 HTTP 协议，请升级到 HTTPS
+[pages/chat/detail/index] [Deprecation] 'selectable' attribute of '<text>' is deprecated. Please use 'user-select' instead.
+index.js? [sm]:459 [发送消息] 内容: 9
+index.js? [sm]:460 [发送消息] WebSocket状态: connected
+index.js? [sm]:461 [发送消息] 聊天类型: private
+index.js? [sm]:462 [发送消息] UID: 4 GID: null
+index.js? [sm]:567 [dispatch] 聊天类型: private 目标UID: 4 目标GID: null
+index.js? [sm]:568 [dispatch] 消息内容: {type: 1, content: "9"}
+index.js? [sm]:574 [dispatch] 发送私聊消息
+ws.js:411 [WebSocket] ========== sendPrivate() 被调用 ==========
+ws.js:412 [WebSocket] 发送私聊消息, toUserId: 4 msg: {type: 1, content: "9"}
+ws.js:413 [WebSocket] 连接状态: connected connected: true
+ws.js:416 [WebSocket] STOMP帧: SEND
+destination:/app/chat/private
+content-type:application/json
+Authorization:667e6ef3-5fa6-48bb-ae05-acaf6ea0d49c
+
+{"type":1,"content":"9","toUserId":4}

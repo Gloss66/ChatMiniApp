@@ -1,0 +1,15 @@
+.form-section { background:var(--c-bg2); margin-top:20rpx; }
+.form-item    { padding:24rpx 32rpx; border-bottom:1rpx solid var(--c-border); }
+.form-item:last-child { border-bottom:none; }
+.fi-label     { display:block; font-size:24rpx; color:var(--c-text3); margin-bottom:12rpx; }
+.fi-input     { color:var(--c-text); font-size:30rpx; width:100%; }
+.fi-textarea  { color:var(--c-text); font-size:30rpx; width:100%; height:160rpx; }
+.ph           { color:var(--c-text3); }
+.img-list     { display:flex; flex-wrap:wrap; gap:16rpx; }
+.uploaded-img { width:150rpx; height:150rpx; border-radius:var(--radius-sm); background:var(--c-bg3); }
+.add-img-btn  {
+  width:150rpx; height:150rpx; border-radius:var(--radius-sm); background:var(--c-bg3);
+  border:2rpx dashed var(--c-border);
+  display:flex; align-items:center; justify-content:center; font-size:60rpx; color:var(--c-text3);
+}
+.publish-wrap { padding:40rpx 32rpx; }

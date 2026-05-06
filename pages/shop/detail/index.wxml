@@ -1,0 +1,33 @@
+<view class="page" wx:if="{{product}}">
+  <!-- 图片轮播 -->
+  <swiper class="swiper" indicator-dots indicator-color="rgba(255,255,255,0.4)"
+          indicator-active-color="#fff" autoplay>
+    <swiper-item wx:for="{{images}}" wx:key="*this">
+      <image class="swiper-img" src="{{item}}" mode="aspectFill" bindtap="previewImg" data-url="{{item}}"/>
+    </swiper-item>
+  </swiper>
+
+  <!-- 价格标题 -->
+  <view class="detail-header">
+    <text class="detail-price">¥{{product.price}}</text>
+    <text class="detail-stock">库存 {{product.stock}}</text>
+  </view>
+  <view class="detail-title-wrap">
+    <text class="detail-title">{{product.title}}</text>
+    <view class="tag tag-info">{{product.category||'其他'}}</view>
+  </view>
+
+  <!-- 描述 -->
+  <view wx:if="{{product.description}}" class="card detail-desc">
+    <text>{{product.description}}</text>
+  </view>
+
+  <!-- 底部操作栏 -->
+  <view class="bottom-bar">
+    <view class="bottom-btn ghost" bindtap="addToCart">加入购物车</view>
+    <view class="bottom-btn primary" bindtap="buyNow">立即购买</view>
+    <view class="fav-btn" bindtap="toggleFav">
+      <image class="fav-icon" src="{{isFav?'/assets/icons/favourite_on.png':'/assets/icons/favourite.png'}}" mode="aspectFit"/>
+    </view>
+  </view>
+</view>

@@ -1,0 +1,163 @@
+<wxs module="u" src="../../utils/url.wxs" />
+<view class="page">
+  <!-- 页面Tab切换 -->
+  <view class="chat-tabs">
+    <view class="tab-item {{currentTab === 'chat' ? 'active' : ''}}"
+          data-tab="chat" bindtap="switchTab">
+      <text class="tab-text">聊天</text>
+    </view>
+    <view class="tab-item {{currentTab === 'contacts' ? 'active' : ''}}"
+          data-tab="contacts" bindtap="switchTab">
+      <text class="tab-text">通讯录</text>
+      <view wx:if="{{pendingCount > 0}}" class="tab-badge">{{pendingCount > 99 ? '99+' : pendingCount}}</view>
+    </view>
+  </view>
+
+  <!-- 聊天内容 -->
+  <view wx:if="{{currentTab === 'chat'}}">
+    <view class="chat-topbar">
+      <view class="topbar-title">消息</view>
+      <view class="topbar-actions">
+        <text class="action-icon" bindtap="showCreateMenu">+</text>
+      </view>
+    </view>
+
+    <view wx:if="{{pendingCount>0}}" class="pending-bar" bindtap="goPending">
+      <text>📩 {{pendingCount}} 条好友申请待处理</text>
+      <text class="pending-arrow">›</text>
+    </view>
+
+    <view wx:if="{{sessions.length}}" class="session-list">
+      <view wx:for="{{sessions}}" wx:key="id"
+            class="session-item" bindtap="openChat"
+            data-type="{{item.type}}"
+            data-uid="{{item.uid}}"
+            data-gid="{{item.gid}}"
+            data-name="{{item.name}}">
+        <view class="avatar-wrap">
+          <image wx:if="{{item.type!=='group'}}" class="avatar" src="{{u.full(item.avatar)}}" mode="aspectFill"/>
+          <view wx:else class="group-icon">{{item.name[0]||'群'}}</view>
+          <view wx:if="{{item.unread>0}}" class="badge">{{item.unread>99?'99+':item.unread}}</view>
+        </view>
+        <view class="session-body">
+          <view class="session-row">
+            <text class="session-name">{{item.name}}</text>
+            <text class="session-time">{{item.time}}</text>
+          </view>
+          <text class="session-preview">{{item.preview}}</text>
+        </view>
+      </view>
+    </view>
+    <view wx:else class="empty">
+      <text class="empty-icon">💬</text>
+      <text>暂无会话，去添加好友吧</text>
+    </view>
+  </view>
+
+  <!-- 通讯录内容 -->
+  <view wx:if="{{currentTab === 'contacts'}}" class="contacts-container">
+    <!-- 通讯录子Tab -->
+    <view class="contacts-tabs">
+      <view class="contacts-tab {{currentContactsTab === 'friends' ? 'active' : ''}}"
+            data-tab="friends" bindtap="switchContactsTab">
+        <text>好友</text>
+      </view>
+      <view class="contacts-tab {{currentContactsTab === 'groups' ? 'active' : ''}}"
+            data-tab="groups" bindtap="switchContactsTab">
+        <text>群组</text>
+      </view>
+      <view class="contacts-tab {{currentContactsTab === 'applications' ? 'active' : ''}}"
+            data-tab="applications" bindtap="switchContactsTab">
+        <text>申请</text>
+      </view>
+    </view>
+
+    <!-- 搜索入口 -->
+    <view class="search-entry" bindtap="goSearch">
+      <text class="se-icon">🔍</text>
+      <text class="se-text">搜索添加好友</text>
+      <text class="se-arrow">›</text>
+    </view>
+
+    <!-- 好友列表 -->
+    <view wx:if="{{currentContactsTab === 'friends'}}">
+      <view wx:if="{{contacts.length}}" class="list">
+        <view wx:for="{{contacts}}" wx:key="id" class="contact-item"
+              bindtap="openPrivateChat"
+              data-id="{{item.id}}"
+              data-nickname="{{item.nickname}}"
+              data-remark="{{item.remark}}">
+          <image class="c-avatar" src="{{u.full(item.avatar)}}" mode="aspectFill"/>
+          <view class="c-body">
+            <text class="c-name">{{item.remark||item.nickname}}</text>
+            <text class="c-sub">{{item.username}}</text>
+          </view>
+          <view class="c-action" catchtap="showFriendMenu"
+                data-id="{{item.id}}"
+                data-nickname="{{item.nickname}}"
+                data-remark="{{item.remark}}">···</view>
+        </view>
+      </view>
+      <view wx:else class="empty"><text class="empty-icon">👥</text><text>暂无好友</text></view>
+    </view>
+
+    <!-- 群组列表 -->
+    <view wx:if="{{currentContactsTab === 'groups'}}">
+      <view wx:if="{{groups.length}}" class="list">
+        <view wx:for="{{groups}}" wx:key="id" class="contact-item"
+              bindtap="openGroupChat"
+              data-id="{{item.id}}"
+              data-name="{{item.name}}">
+          <view class="group-icon">{{item.name[0]}}</view>
+          <view class="c-body">
+            <text class="c-name">{{item.name}}</text>
+            <text class="c-sub">点击进入群聊</text>
+          </view>
+          <text class="c-arrow">›</text>
+        </view>
+      </view>
+      <view wx:else class="empty"><text class="empty-icon">👥</text><text>暂无群组</text></view>
+    </view>
+
+    <!-- 好友申请列表 -->
+    <view wx:if="{{currentContactsTab === 'applications'}}">
+      <view wx:if="{{applications.length}}" class="list">
+        <view wx:for="{{applications}}" wx:key="id" class="apply-item">
+          <image class="c-avatar" src="{{u.full(item.avatar)}}" mode="aspectFill"/>
+          <view class="c-body">
+            <text class="c-name">{{item.nickname}}</text>
+            <text class="c-sub">申请添加您为好友</text>
+          </view>
+          <view class="apply-actions">
+            <button class="apply-btn accept" bindtap="handleApply" data-id="{{item.id}}" data-action="1">同意</button>
+            <button class="apply-btn reject" bindtap="handleApply" data-id="{{item.id}}" data-action="2">拒绝</button>
+          </view>
+        </view>
+      </view>
+      <view wx:else class="empty"><text class="empty-icon">📭</text><text>暂无好友申请</text></view>
+    </view>
+  </view>
+</view>
+
+<!-- 聊天操作菜单 -->
+<view wx:if="{{menuVisible}}" class="menu-mask" bindtap="hideMenu">
+  <view class="create-menu" catchtap>
+    <view class="menu-item" bindtap="goCreateGroup">
+      <text class="menu-item-icon">👥</text>
+      <text>发起群聊</text>
+    </view>
+    <view class="menu-item" bindtap="goSearch">
+      <text class="menu-item-icon">🔍</text>
+      <text>添加好友</text>
+    </view>
+  </view>
+</view>
+
+<!-- 好友操作菜单 -->
+<view wx:if="{{friendMenuVisible}}" class="menu-mask" bindtap="hideFriendMenu">
+  <view class="bottom-sheet" catchtap>
+    <view class="bs-item" bindtap="setRemark">修改备注</view>
+    <view class="bs-item danger" bindtap="confirmDelete">删除好友</view>
+    <view class="bs-cancel" bindtap="hideFriendMenu">取消</view>
+  </view>
+</view>

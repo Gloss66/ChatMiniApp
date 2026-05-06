@@ -1,0 +1,116 @@
+.fav-tabs { display:flex; background:var(--c-bg2); border-bottom:1rpx solid var(--c-border); }
+.f-tab { flex:1; text-align:center; padding:24rpx; font-size:30rpx; color:var(--c-text2); }
+.f-tab.active { color:var(--c-accent); border-bottom:4rpx solid var(--c-accent); font-weight:500; }
+.fav-list {}
+.fav-item {
+  display:flex; align-items:center; padding:24rpx 32rpx;
+  background:var(--c-bg2); border-bottom:1rpx solid var(--c-border);
+  position: relative;
+}
+.fav-item::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  bottom: 0;
+  background: rgba(0,0,0,0.05);
+  opacity: 0;
+  transition: opacity 0.2s;
+}
+.fav-item:active::before { opacity: 1; }
+.fav-body { display:flex; align-items:center; gap:20rpx; flex:1; min-width:0; }
+.fav-type-icon { font-size:48rpx; flex-shrink:0; }
+.fav-info { flex:1; min-width:0; }
+.fav-target { display:block; font-size:30rpx; color:var(--c-text); }
+.fav-author { display:block; font-size:24rpx; color:var(--c-text3); margin-top:4rpx; }
+.fav-note   { display:block; font-size:24rpx; color:var(--c-text3); margin-top:4rpx; }
+.fav-time   { display:block; font-size:22rpx; color:var(--c-text3); margin-top:4rpx; }
+.fav-del { 
+  font-size:28rpx; 
+  color:var(--c-danger); 
+  padding:16rpx 24rpx; 
+  flex-shrink:0; 
+  cursor: pointer;
+  user-select: none;
+  position: relative;
+  z-index: 10;
+}
+
+/* 消息收藏专属样式 */
+.fav-chat-icon {
+  width: 80rpx;
+  height: 80rpx;
+  border-radius: 50%;
+  background: #f0f0f0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  font-size: 40rpx;
+}
+
+.fav-post-avatar {
+  width: 80rpx;
+  height: 80rpx;
+  border-radius: 50%;
+  background: #f0f0f0;
+  flex-shrink: 0;
+}
+
+.fav-post-avatar-default {
+  width: 80rpx;
+  height: 80rpx;
+  border-radius: 50%;
+  background: #f0f0f0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 32rpx;
+  color: #999;
+}
+
+.fav-product-avatar {
+  width: 80rpx;
+  height: 80rpx;
+  border-radius: 50%;
+  background: #f0f0f0;
+  flex-shrink: 0;
+}
+
+.fav-product-avatar-default {
+  width: 80rpx;
+  height: 80rpx;
+  border-radius: 50%;
+  background: #f0f0f0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 40rpx;
+}
+
+.fav-content {
+  display: block;
+  font-size: 26rpx;
+  color: #666;
+  margin-top: 8rpx;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.msg-meta {
+  display: flex;
+  align-items: center;
+  gap: 12rpx;
+  margin-top: 8rpx;
+}
+
+.msg-type-badge {
+  display: inline-block;
+  background: #f0f0f0;
+  color: #999;
+  font-size: 20rpx;
+  padding: 4rpx 12rpx;
+  border-radius: 12rpx;
+}

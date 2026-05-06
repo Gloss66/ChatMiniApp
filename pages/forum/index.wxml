@@ -1,0 +1,49 @@
+<view class="page">
+  <view class="forum-topbar">
+    <view class="f-tabs">
+      <view class="f-tab {{postType===0?'active':''}}" bindtap="setType" data-t="0">全部</view>
+      <view class="f-tab {{postType===1?'active':''}}" bindtap="setType" data-t="1">帖子</view>
+      <view class="f-tab {{postType===2?'active':''}}" bindtap="setType" data-t="2">视频</view>
+    </view>
+    <navigator url="/pages/forum/publish/index" class="publish-btn">+ 发帖</navigator>
+  </view>
+
+  <view wx:if="{{posts.length}}" class="post-list">
+    <view wx:for="{{posts}}" wx:key="id" wx:for-item="post"
+          class="post-card" bindtap="goDetail" data-id="{{post.id}}">
+
+      <!-- 发帖人信息 -->
+      <view class="post-author">
+        <image wx:if="{{post.authorAvatar}}" class="author-avatar" src="{{post.authorAvatar}}" mode="aspectFill"/>
+        <view wx:else class="author-avatar author-avatar-default">{{post.authorName[0]}}</view>
+        <text class="author-name">{{post.authorName}}</text>
+      </view>
+
+      <view wx:if="{{post.type===2&&post.videoUrl}}" class="video-thumb-wrap">
+        <video class="video-thumb" src="{{post.videoUrl}}" poster="" show-play-btn object-fit="cover"/>
+        <view class="video-badge">▶ 视频</view>
+      </view>
+
+      <view wx:elif="{{post.images}}" class="post-imgs">
+        <image wx:for="{{post.images.split(',').slice(0,3)}}" wx:key="*this"
+               wx:for-item="imgUrl"
+               class="post-img" src="{{imgUrl}}" mode="aspectFill" />
+      </view>
+
+      <view class="post-body">
+        <text class="post-title">{{post.title}}</text>
+        <view class="post-meta">
+          <text class="meta-item">👁 {{post.viewCount||0}}</text>
+          <text class="meta-item">❤️ {{post.likeCount||0}}</text>
+          <text class="meta-time">{{post.createdAt}}</text>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <view wx:elif="{{!loading}}" class="empty">
+    <text class="empty-icon">📋</text><text>暂无帖子</text>
+  </view>
+
+  <view wx:if="{{hasMore}}" class="load-more" bindtap="loadMore">加载更多</view>
+</view>

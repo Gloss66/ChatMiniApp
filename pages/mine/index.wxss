@@ -1,0 +1,38 @@
+/* 用户信息头部 */
+.user-card {
+  display:flex; align-items:center; gap:28rpx;
+  padding:48rpx 32rpx 40rpx;
+  background:var(--c-bg2);
+  border-bottom:1rpx solid var(--c-border);
+  margin-bottom:20rpx;
+}
+.u-avatar { width:128rpx; height:128rpx; border-radius:var(--radius-sm); background:var(--c-bg3); flex-shrink:0; }
+.u-info   { flex:1; }
+.u-name   { display:block; font-size:38rpx; font-weight:500; color:var(--c-text); }
+.u-account{ display:block; font-size:24rpx; color:var(--c-text3); margin-top:6rpx; }
+.u-edit   { font-size:32rpx; color:var(--c-text3); }
+
+/* 订单区域 */
+.card-title { display:block; font-size:28rpx; color:var(--c-text2); padding:16rpx 32rpx 0; }
+.order-tabs { display:flex; padding:8rpx 0 0; }
+.order-tab  {
+  flex:1; display:flex; flex-direction:column; align-items:center; gap:10rpx;
+  padding:20rpx 0 24rpx;
+}
+.order-tab:active { background:#f7f7f7; }
+.ot-icon  { font-size:48rpx; }
+.ot-label { font-size:24rpx; color:var(--c-text2); }
+
+/* 功能菜单 */
+.menu-list { background:var(--c-bg2); margin-bottom:20rpx; }
+.menu-item {
+  display:flex; align-items:center; gap:20rpx;
+  padding:28rpx 32rpx; border-bottom:1rpx solid var(--c-border);
+  min-height:96rpx;
+}
+.menu-item:last-child { border-bottom:none; }
+.menu-item:active { background:#f7f7f7; }
+.menu-item.danger .mi-label { color:var(--c-danger); }
+.mi-icon  { font-size:40rpx; flex-shrink:0; }
+.mi-label { flex:1; font-size:32rpx; color:var(--c-text); }
+.mi-arrow { color:var(--c-text3); font-size:36rpx; }

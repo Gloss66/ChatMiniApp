@@ -1,0 +1,22 @@
+.avatar-section {
+  display:flex; flex-direction:column; align-items:center;
+  padding:48rpx 0 32rpx; background:var(--c-bg2);
+  border-bottom:1rpx solid var(--c-border); margin-bottom:20rpx;
+}
+.big-avatar { width:160rpx; height:160rpx; border-radius:var(--radius-sm); background:var(--c-bg3); }
+.avatar-tip { font-size:24rpx; color:var(--c-text3); margin-top:16rpx; }
+.profile-section { background:var(--c-bg2); margin-bottom:20rpx; }
+.profile-item {
+  display:flex; align-items:center; padding:24rpx 32rpx;
+  border-bottom:1rpx solid var(--c-border); min-height:96rpx;
+}
+.profile-item:last-child { border-bottom:none; }
+.pi-label { width:140rpx; font-size:32rpx; color:var(--c-text); flex-shrink:0; }
+.pi-input { flex:1; color:var(--c-text); font-size:32rpx; text-align:right; }
+.pi-arrow { color:var(--c-text3); font-size:36rpx; margin-left:12rpx; }
+.section-gap { height:20rpx; background:var(--c-bg); }
+.section-label {
+  display:block; font-size:24rpx; color:var(--c-text3);
+  padding:16rpx 32rpx 8rpx; background:var(--c-bg);
+}
+.save-wrap { padding:40rpx 32rpx; }

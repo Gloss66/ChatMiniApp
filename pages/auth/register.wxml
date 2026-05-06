@@ -1,0 +1,21 @@
+<view class="page auth-page">
+  <view class="auth-logo">⬡</view>
+  <view class="auth-title">注册账号</view>
+
+  <view class="auth-form">
+    <view class="field">
+      <input class="field-input" placeholder="账号（3~20位）" placeholder-class="ph"
+             value="{{form.username}}" bindinput="onInput" data-key="username" />
+    </view>
+    <view class="field">
+      <input class="field-input" placeholder="昵称" placeholder-class="ph"
+             value="{{form.nickname}}" bindinput="onInput" data-key="nickname" />
+    </view>
+    <view class="field">
+      <input class="field-input" placeholder="密码（6~32位）" placeholder-class="ph"
+             password value="{{form.password}}" bindinput="onInput" data-key="password" />
+    </view>
+    <button class="btn-primary auth-btn" loading="{{loading}}" bindtap="handleRegister">注 册</button>
+    <view class="auth-link" bindtap="goLogin">已有账号？去登录</view>
+  </view>
+</view>

@@ -1,0 +1,25 @@
+<wxs module="u" src="../../../utils/url.wxs" />
+<view class="page">
+  <view wx:if="{{cartItems.length}}" class="cart-list">
+    <view wx:for="{{cartItems}}" wx:key="id" class="cart-item">
+      <view class="ci-left" bindtap="goToProductDetail" data-product-id="{{item.productId}}">
+        <image class="ci-image" src="{{u.full(item.productImage)}}" mode="aspectFill"/>
+        <view class="ci-info">
+          <text class="ci-title">{{item.productName}}</text>
+          <text class="ci-price">¥{{item.price}}</text>
+          <text class="ci-qty">数量: {{item.quantity}}</text>
+        </view>
+      </view>
+      <view class="ci-actions">
+        <view class="ci-buy"
+              bindtap="buyItem"
+              data-product-id="{{item.productId}}"
+              data-quantity="{{item.quantity}}">购买</view>
+        <view class="ci-del" bindtap="removeItem" data-id="{{item.id}}">删除</view>
+      </view>
+    </view>
+  </view>
+  <view wx:else class="empty">
+    <text class="empty-icon">🛒</text><text>购物车是空的</text>
+  </view>
+</view>

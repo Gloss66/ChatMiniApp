@@ -1,0 +1,50 @@
+<wxs module="u" src="../../../utils/url.wxs" />
+<view class="page">
+  <view class="avatar-section" bindtap="changeAvatar">
+    <image class="big-avatar" src="{{u.full(form.avatar)}}" mode="aspectFill"/>
+    <text class="avatar-tip">点击更换头像</text>
+  </view>
+
+  <view class="profile-section">
+    <view class="profile-item">
+      <text class="pi-label">昵称</text>
+      <input class="pi-input" value="{{form.nickname}}" bindinput="onInput" data-key="nickname"
+             placeholder="设置昵称" placeholder-class="pi-ph" />
+      <text class="pi-arrow">›</text>
+    </view>
+    <view class="profile-item">
+      <text class="pi-label">手机号</text>
+      <input class="pi-input" type="number" value="{{form.phone}}" bindinput="onInput" data-key="phone"
+             placeholder="绑定手机号" placeholder-class="pi-ph" />
+      <text class="pi-arrow">›</text>
+    </view>
+    <view class="profile-item">
+      <text class="pi-label">邮箱</text>
+      <input class="pi-input" type="text" value="{{form.email}}" bindinput="onInput" data-key="email"
+             placeholder="绑定邮箱" placeholder-class="pi-ph" />
+      <text class="pi-arrow">›</text>
+    </view>
+  </view>
+
+  <view class="save-wrap">
+    <button class="btn-primary" style="width:100%" loading="{{saving}}" bindtap="saveProfile">保存修改</button>
+  </view>
+
+  <view class="section-gap"></view>
+  <text class="section-label">修改密码</text>
+  <view class="profile-section">
+    <view class="profile-item">
+      <text class="pi-label">原密码</text>
+      <input class="pi-input" password value="{{pwd.old}}" bindinput="onPwd" data-key="old"
+             placeholder="输入原密码" placeholder-class="pi-ph" />
+    </view>
+    <view class="profile-item">
+      <text class="pi-label">新密码</text>
+      <input class="pi-input" password value="{{pwd.new}}" bindinput="onPwd" data-key="new"
+             placeholder="至少6位" placeholder-class="pi-ph" />
+    </view>
+  </view>
+  <view class="save-wrap">
+    <button class="btn-ghost" style="width:100%" loading="{{pwdSaving}}" bindtap="changePwd">修改密码</button>
+  </view>
+</view>

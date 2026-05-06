@@ -1,0 +1,64 @@
+<wxs module="u" src="../../../utils/url.wxs" />
+<view class="chat-page">
+  <!-- 消息列表 -->
+  <scroll-view class="msg-list" scroll-y scroll-into-view="{{scrollId}}"
+               scroll-with-animation refresher-enabled bindrefresherrefresh="loadMore">
+    <view wx:for="{{messages}}" wx:key="id" id="msg-{{index}}"
+          class="msg-row {{item.isMine?'mine':'other'}}">
+      <!-- 对方头像 -->
+      <view wx:if="{{!item.isMine}}" class="msg-avatar-wrap">
+        <image wx:if="{{item.senderAvatar}}" class="msg-avatar" src="{{u.full(item.senderAvatar)}}" mode="aspectFill"/>
+        <view wx:else class="msg-avatar msg-avatar-default">{{item.senderName[0]||'用'}}</view>
+      </view>
+      <!-- 消息气泡 -->
+      <view class="msg-bubble-wrap">
+        <text wx:if="{{!item.isMine&&chatType==='group'}}" class="msg-sender">{{item.senderName}}</text>
+        <!-- 文字消息 -->
+        <view wx:if="{{item.type===1}}" class="bubble text-bubble"
+              bindlongpress="onLongPress" data-msg="{{item}}">
+          <text selectable>{{item.content}}</text>
+          <!-- 收藏图标 -->
+          <text wx:if="{{item.isFavorited}}" class="fav-icon">⭐</text>
+        </view>
+        <!-- 图片消息 -->
+        <view wx:if="{{item.type===2}}" class="bubble-wrapper" style="position: relative;display: inline-block;">
+          <image class="bubble img-bubble"
+                 src="{{u.full(item.fileUrl)}}" mode="aspectFill"
+                 bindtap="previewImg" data-url="{{item.fileUrl}}"
+                 bindlongpress="onLongPress" data-msg="{{item}}" />
+          <!-- 收藏图标 -->
+          <text wx:if="{{item.isFavorited}}" class="fav-icon-overlay">⭐</text>
+        </view>
+        <!-- 视频消息 -->
+        <video wx:elif="{{item.type===3}}" class="bubble video-bubble"
+               src="{{item.fileUrl}}" controls />
+      </view>
+      <!-- 自己头像 -->
+      <view wx:if="{{item.isMine}}" class="msg-avatar-wrap">
+        <image wx:if="{{item.senderAvatar}}" class="msg-avatar" src="{{u.full(item.senderAvatar)}}" mode="aspectFill"/>
+        <view wx:else class="msg-avatar msg-avatar-default">我</view>
+      </view>
+    </view>
+    <!-- 锚点 -->
+    <view id="msg-bottom"></view>
+  </scroll-view>
+
+  <!-- 输入区 -->
+  <view class="input-bar">
+    <view class="input-extra" bindtap="chooseImage">🖼</view>
+    <view class="input-extra" bindtap="chooseVideo">🎬</view>
+    <input class="chat-input" placeholder="发消息..." placeholder-class="ph"
+           value="{{inputText}}" bindinput="onInputChange"
+           confirm-type="send" bindconfirm="sendText"
+           adjust-position />
+    <view class="send-btn {{inputText?'active':''}}" bindtap="sendText">发送</view>
+  </view>
+</view>
+
+<!-- 长按菜单 -->
+<view wx:if="{{ctxMenu.visible}}" class="ctx-mask" bindtap="hideCtx">
+  <view class="ctx-menu" style="top:{{ctxMenu.y}}px;left:{{ctxMenu.x}}px" catchtap>
+    <view class="ctx-item" bindtap="copyMsg">复制</view>
+    <view class="ctx-item" bindtap="collectMsg">收藏</view>
+  </view>
+</view>

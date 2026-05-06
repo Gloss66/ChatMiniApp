@@ -1,0 +1,22 @@
+<view class="page auth-page">
+  <view class="auth-logo-wrap">
+    <view class="wechat-logo">
+      <text class="logo-icon">💬</text>
+    </view>
+  </view>
+  <text class="auth-title">Chat</text>
+  <text class="auth-sub">面向小型群体的聊天室</text>
+
+  <view class="auth-form">
+    <view class="field">
+      <input class="field-input" placeholder="账号" placeholder-class="ph"
+             value="{{form.username}}" bindinput="onInput" data-key="username" />
+    </view>
+    <view class="field">
+      <input class="field-input" placeholder="密码" placeholder-class="ph"
+             password value="{{form.password}}" bindinput="onInput" data-key="password" />
+    </view>
+    <button class="auth-btn" loading="{{loading}}" bindtap="handleLogin">登 录</button>
+    <view class="auth-link" bindtap="goRegister">没有账号？立即注册</view>
+  </view>
+</view>

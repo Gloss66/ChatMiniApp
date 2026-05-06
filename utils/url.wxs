@@ -1,0 +1,10 @@
+var baseUrl = 'http://localhost:25479'
+
+function full(url) {
+  if (!url) return ''
+  if (url.indexOf('http') === 0) return url
+  if (url.charAt(0) === '/') return baseUrl + url
+  return baseUrl + '/' + url
+}
+
+module.exports = { full: full }
